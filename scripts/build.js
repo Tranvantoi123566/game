@@ -13,8 +13,7 @@ const entries = [
   'css',
   'js',
   'images',
-  'node_modules/animate.css/animate.min.css',
-  'node_modules/jquery/dist/jquery.min.js',
+  'vendor',
 ];
 
 function copy(source, target) {
