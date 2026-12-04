@@ -9,26 +9,41 @@
 | Framework preset | `None` |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Node version | mac dinh (khong can dat) |
 
-`npm run build` chay `scripts/build.js`, copy cac file can thiet vao `dist/`:
-`index.html`, `css/`, `js/`, `images/`, `favicon.ico`, `ads.txt` va hai file
-`node_modules/animate.css/animate.min.css`, `node_modules/jquery/dist/jquery.min.js`.
+## Vi sao truoc do build that bai
 
-`dist/` nam trong `.gitignore` nen khong bi commit.
+Cloudflare thay file `_config.yml` o goc repo nen tu nhan day la du an Jekyll
+va chay `npx bundle exec jekyll build`. Repo nay khong phai Jekyll, nen lenh do
+that bai voi loi `npm error could not determine executable to run`.
+
+Da xu ly:
+
+- Xoa `_config.yml` (chi dung cho GitHub Pages).
+- Xoa `CNAME` (`flexboxfroggy.com`, cung chi dung cho GitHub Pages).
+- Chuyen `animate.css` va `jquery` vao `vendor/` de build khong phu thuoc
+  `node_modules`. `index.html` da tro sang `vendor/...`.
 
 ## Cac buoc
 
 1. Vao https://dash.cloudflare.com/?to=/:account/workers-and-pages
 2. Chon **Create** > **Pages** > **Connect to Git**.
-3. Cap quyen GitHub va chon repo `Tranvantoi123566/game`.
-4. Chon branch `main`.
+3. Chon repo `Tranvantoi123566/game`, branch `main`.
+4. O **Framework preset**, chon `None`. Neu khong thay, hay xoa moi gia tri
+   tu dong dien trong **Build command**.
 5. Dat **Build command** = `npm run build`.
 6. Dat **Build output directory** = `dist`.
 7. Bam **Save and Deploy**.
 
-Sau khoang 1 phut, site co o `https://game-<hash>.pages.dev`.
-Moi lan push len `main`, Cloudflare tu build lai.
+Neu project da tao truoc do: vao **Settings** > **Build configuration** >
+**Edit configuration**, sua lai hai truong tren, roi **Retry deployment**.
+
+## Build tao ra gi
+
+`npm run build` chay `scripts/build.js`, copy vao `dist/`:
+
+`index.html`, `css/`, `js/`, `images/`, `vendor/`, `favicon.ico`, `ads.txt`.
+
+`dist/` nam trong `.gitignore` nen khong bi commit.
 
 ## Kiem tra truoc khi deploy
 
@@ -41,6 +56,7 @@ Mo http://localhost:8000/#vi de thu.
 
 ## Luu y
 
-- File `CNAME` (flexboxfroggy.com) khong anh huong Cloudflare Pages vi no chi dung cho GitHub Pages.
-- `ads.txt` va ma Google Analytics/AdSense van con trong `index.html`. Neu khong muon, xoa cac the `<script>` tuong ung truoc khi deploy.
-- Gioi han Pages Free: 20.000 file va 25 MiB moi file. Site nay chi co 36 file, file lon nhat 0,7 MB.
+- `index.html` van con ma Google Analytics va AdSense. Xoa cac the `<script>`
+  tuong ung neu khong muon.
+- Gioi han Pages Free: 20.000 file va 25 MiB moi file. Site nay co 28 file,
+  file lon nhat 0,7 MB.
