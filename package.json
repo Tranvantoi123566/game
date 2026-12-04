@@ -1,0 +1,16 @@
+{
+  "name": "flexboxfroggy",
+  "version": "1.0.0",
+  "description": "A game for learning CSS flexbox",
+  "main": "game.js",
+  "scripts": {
+    "build": "node scripts/build.js"
+  },
+  "dependencies": {
+    "animate.css": "^3.4.0",
+    "jquery": "^3.5.1"
+  },
+  "devDependencies": {},
+  "author": "Thomas Park",
+  "license": "MIT"
+}
